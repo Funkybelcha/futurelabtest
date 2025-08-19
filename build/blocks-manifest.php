@@ -64,6 +64,12 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'latitude' => array(
+				'type' => 'string'
+			),
+			'longitude' => array(
+				'type' => 'string'
 			)
 		),
 		'textdomain' => 'awanui-collection-center',

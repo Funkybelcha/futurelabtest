@@ -8,7 +8,7 @@
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"},"openingHours":{"type":"array","items":{"type":"string"},"default":[]},"paymentFacilities":{"type":"string"},"testType":{"type":"array","items":{"type":"string"},"default":[]},"accessibility":{"type":"array","items":{"type":"string"},"default":[]}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"},"openingHours":{"type":"array","items":{"type":"string"},"default":[]},"paymentFacilities":{"type":"string"},"testType":{"type":"array","items":{"type":"string"},"default":[]},"accessibility":{"type":"array","items":{"type":"string"},"default":[]},"latitude":{"type":"string"},"longitude":{"type":"string"}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -92,7 +92,9 @@ function Edit({
           opening_hours: centre.opening_hours,
           payment_facilities: centre.payment_facilities,
           test_type: centre.test_type,
-          accessibility: centre.accessibility
+          accessibility: centre.accessibility,
+          latitude: centre.latitude,
+          longitude: centre.longitude
         }));
         setCollectionCentres([{
           label: 'Select a Centre',
@@ -131,7 +133,9 @@ function Edit({
           openingHours: selectedCentre ? selectedCentre.opening_hours : [],
           paymentFacilities: selectedCentre ? selectedCentre.payment_facilities : '',
           testType: selectedCentre ? selectedCentre.test_type : [],
-          accessibility: selectedCentre ? selectedCentre.accessibility : []
+          accessibility: selectedCentre ? selectedCentre.accessibility : [],
+          latitude: selectedCentre ? selectedCentre.latitude : '',
+          longitude: selectedCentre ? selectedCentre.longitude : ''
         });
       },
       options: collectionCentres
@@ -158,7 +162,15 @@ function Edit({
         children: "Accessibility"
       }), attributes.accessibility && attributes.accessibility.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
         children: line
-      }, index))]
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+        className: "map-link",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("a", {
+          href: `http://maps.google.com/maps?q=${attributes.latitude},${attributes.longitude}`,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          children: " View on Google Maps"
+        })
+      })]
     })]
   });
 }
@@ -293,7 +305,15 @@ function save({
         children: "Accessibility"
       }), attributes.accessibility && attributes.accessibility.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
         children: line
-      }, index))]
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "map-link",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("a", {
+          href: `http://maps.google.com/maps?q=${attributes.latitude},${attributes.longitude}`,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          children: " View on Google Maps"
+        })
+      })]
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
       children: "No Centre Selected"
     })

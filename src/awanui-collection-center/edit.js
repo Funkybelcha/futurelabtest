@@ -57,6 +57,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					payment_facilities: centre.payment_facilities,
 					test_type: centre.test_type,
 					accessibility: centre.accessibility,
+					latitude: centre.latitude,
+					longitude: centre.longitude,
 				} ) );
 				setCollectionCentres( [ { label: 'Select a Centre', value: '' }, ...options ] );
 			} catch ( e ) {
@@ -94,6 +96,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						paymentFacilities: selectedCentre ? selectedCentre.payment_facilities : '',
 						testType: selectedCentre ? selectedCentre.test_type : [],
 						accessibility: selectedCentre ? selectedCentre.accessibility : [],
+						latitude: selectedCentre ? selectedCentre.latitude : '',
+						longitude: selectedCentre ? selectedCentre.longitude : '',
 					} );
 				} }
 				options={ collectionCentres }
@@ -119,6 +123,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
 						<p key={ index }>{ line }</p>
 					) ) }
+					<div className="map-link">
+						<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
+						</a>
+					</div>
 				</div>
 			) }
 		</div>

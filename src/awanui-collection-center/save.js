@@ -39,6 +39,10 @@ export default function save( { attributes } ) {
 					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
 						<p key={ index }>{ line }</p>
 					) ) }
+					<div className="map-link">
+						<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
+						</a>
+					</div>
 				</>
 			) : (
 				<p>No Centre Selected</p>

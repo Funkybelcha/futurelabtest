@@ -53,6 +53,12 @@
         "type": "string"
       },
       "default": []
+    },
+    "latitude": {
+      "type": "string"
+    },
+    "longitude": {
+      "type": "string"
     }
   },
   "textdomain": "awanui-collection-center",
