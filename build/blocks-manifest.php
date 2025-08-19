@@ -34,6 +34,15 @@ return array(
 			),
 			'collectionCenterPostCode' => array(
 				'type' => 'string'
+			),
+			'openingHours' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string'
+				),
+				'default' => array(
+					
+				)
 			)
 		),
 		'textdomain' => 'awanui-collection-center',

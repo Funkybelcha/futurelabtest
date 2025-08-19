@@ -25,6 +25,10 @@ export default function save( { attributes } ) {
 					<p>
 						{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
 					</p>
+					<h2>Opening Hours</h2>
+					{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
 				</>
 			) : (
 				<p>No Centre Selected</p>

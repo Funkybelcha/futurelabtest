@@ -53,6 +53,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					region: centre.region,
 					city: centre.city,
 					post_code: centre.post_code,
+					opening_hours: centre.opening_hours,
 				} ) );
 				setCollectionCentres( [ { label: 'Select a Centre', value: '' }, ...options ] );
 			} catch ( e ) {
@@ -86,6 +87,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						collectionCenterRegion: selectedCentre ? selectedCentre.region : '',
 						collectionCenterCity: selectedCentre ? selectedCentre.city : '',
 						collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : '',
+						openingHours: selectedCentre ? selectedCentre.opening_hours : [],
 					} );
 				} }
 				options={ collectionCentres }
@@ -97,6 +99,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<p>
 						{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
 					</p>
+					<h2>Opening Hours</h2>
+					{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
 				</div>
 			) }
 		</div>

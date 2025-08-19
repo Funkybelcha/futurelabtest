@@ -8,7 +8,7 @@
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"},"openingHours":{"type":"array","items":{"type":"string"},"default":[]}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -88,7 +88,8 @@ function Edit({
           address: centre.address,
           region: centre.region,
           city: centre.city,
-          post_code: centre.post_code
+          post_code: centre.post_code,
+          opening_hours: centre.opening_hours
         }));
         setCollectionCentres([{
           label: 'Select a Centre',
@@ -123,7 +124,8 @@ function Edit({
           collectionCenterAddress: selectedCentre ? selectedCentre.address : '',
           collectionCenterRegion: selectedCentre ? selectedCentre.region : '',
           collectionCenterCity: selectedCentre ? selectedCentre.city : '',
-          collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : ''
+          collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : '',
+          openingHours: selectedCentre ? selectedCentre.opening_hours : []
         });
       },
       options: collectionCentres
@@ -134,7 +136,11 @@ function Edit({
         children: "Address"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("p", {
         children: [attributes.collectionCenterAddress, ", ", attributes.collectionCenterCity, ", ", attributes.collectionCenterRegion, ", ", attributes.collectionCenterPostCode]
-      })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
+        children: "Opening Hours"
+      }), attributes.openingHours && attributes.openingHours.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+        children: line
+      }, index))]
     })]
   });
 }
@@ -253,7 +259,11 @@ function save({
         children: "Address"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("p", {
         children: [attributes.collectionCenterAddress, ", ", attributes.collectionCenterCity, ", ", attributes.collectionCenterRegion, ", ", attributes.collectionCenterPostCode]
-      })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+        children: "Opening Hours"
+      }), attributes.openingHours && attributes.openingHours.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+        children: line
+      }, index))]
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
       children: "No Centre Selected"
     })

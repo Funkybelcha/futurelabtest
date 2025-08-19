@@ -29,6 +29,13 @@
     },
     "collectionCenterPostCode": {
       "type": "string"
+    },
+    "openingHours": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
     }
   },
   "textdomain": "awanui-collection-center",
