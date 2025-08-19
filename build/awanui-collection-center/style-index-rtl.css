@@ -8,7 +8,25 @@
  * Replace them with your own styles or remove the file completely.
  */
 .wp-block-create-block-awanui-collection-center {
-  background-color: #21759b;
-  color: #fff;
+  color: inherit;
   padding: 2px;
+}
+.wp-block-create-block-awanui-collection-center .collection-center-container {
+  display: flex;
+  gap: 20px;
+}
+.wp-block-create-block-awanui-collection-center .map-column {
+  width: 100%;
+}
+.wp-block-create-block-awanui-collection-center .info-column {
+  width: 100%;
+}
+.wp-block-create-block-awanui-collection-center .map-container iframe {
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .wp-block-create-block-awanui-collection-center .collection-center-container {
+    display: grid;
+    gap: 20px;
+  }
 }

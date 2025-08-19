@@ -103,29 +103,43 @@ export default function Edit( { attributes, setAttributes } ) {
 				options={ collectionCentres }
 			/>
 			{ attributes.collectionCenterName && (
-				<div>
-					<strong>{ attributes.collectionCenterName }</strong>
-					<h1>Address</h1>
-					<p>
-						{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
-					</p>
-					<h2>Opening Hours</h2>
-					{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
-						<p key={ index }>{ line }</p>
-					) ) }
-					<h2>Payment Facilities</h2>
-					<p>{ attributes.paymentFacilities }</p>
-					<h2>Test Types</h2>
-					{ attributes.testType && attributes.testType.map( ( line, index ) => (
-						<p key={ index }>{ line }</p>
-					) ) }
-					<h2>Accessibility</h2>
-					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
-						<p key={ index }>{ line }</p>
-					) ) }
-					<div className="map-link">
-							<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
-							</a>
+				<div className="collection-center-container">
+					<div className="map-column">
+						<div className="map-container">
+							<iframe
+								src={ `https://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }&hl=es;z=14&amp;output=embed` }
+								width="100%"
+								height="450"
+								style={ { border: 0 } }
+								allowFullScreen=""
+								loading="lazy"
+							></iframe>
+							<div className="map-link">
+								<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
+								</a>
+							</div>
+						</div>
+					</div>
+					<div className="info-column">
+						<strong>{ attributes.collectionCenterName }</strong>
+						<h1>Address</h1>
+						<p>
+							{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
+						</p>
+						<h2>Opening Hours</h2>
+						{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
+							<p key={ index }>{ line }</p>
+						) ) }
+						<h2>Payment Facilities</h2>
+						<p>{ attributes.paymentFacilities }</p>
+						<h2>Test Types</h2>
+						{ attributes.testType && attributes.testType.map( ( line, index ) => (
+							<p key={ index }>{ line }</p>
+						) ) }
+						<h2>Accessibility</h2>
+						{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
+							<p key={ index }>{ line }</p>
+						) ) }
 					</div>
 				</div>
 			) }

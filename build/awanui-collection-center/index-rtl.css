@@ -9,3 +9,10 @@
 .wp-block-create-block-awanui-collection-center {
   border: 1px dotted #f00;
 }
+.wp-block-create-block-awanui-collection-center .collection-center-container {
+  display: flex;
+  gap: 20px;
+}
+.wp-block-create-block-awanui-collection-center .map-container iframe {
+  width: 100%;
+}

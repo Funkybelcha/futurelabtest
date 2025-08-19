@@ -1,1 +1,34 @@
-.wp-block-create-block-awanui-collection-center{background-color:#21759b;color:#fff;padding:2px}
+/*!****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/awanui-collection-center/style.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************/
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+.wp-block-create-block-awanui-collection-center {
+  color: inherit;
+  padding: 2px;
+}
+.wp-block-create-block-awanui-collection-center .collection-center-container {
+  display: flex;
+  gap: 20px;
+}
+.wp-block-create-block-awanui-collection-center .map-column {
+  width: 100%;
+}
+.wp-block-create-block-awanui-collection-center .info-column {
+  width: 100%;
+}
+.wp-block-create-block-awanui-collection-center .map-container iframe {
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .wp-block-create-block-awanui-collection-center .collection-center-container {
+    display: grid;
+    gap: 20px;
+  }
+}
+
+/*# sourceMappingURL=style-index.css.map*/

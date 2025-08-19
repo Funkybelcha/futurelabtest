@@ -6,7 +6,31 @@
  */
 
 .wp-block-create-block-awanui-collection-center {
-	background-color: #21759b;
-	color: #fff;
+
+	color: inherit;
 	padding: 2px;
+
+	.collection-center-container {
+		display: flex;		
+		gap: 20px;
+	}
+
+	.map-column {
+		width: 100%;
+	}
+
+	.info-column {
+		width: 100%;
+	}
+
+	.map-container iframe {
+		width: 100%;
+	}
+
+	@media (max-width: 768px) {
+		.collection-center-container {
+			display: grid;
+			gap: 20px;
+		}
+	}
 }
