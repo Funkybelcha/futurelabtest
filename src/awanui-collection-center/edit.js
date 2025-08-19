@@ -12,6 +12,7 @@ import { __ } from '@wordpress/i18n';
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
  */
 import { useBlockProps } from '@wordpress/block-editor';
+import { SelectControl } from '@wordpress/components';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -29,13 +30,20 @@ import './editor.scss';
  *
  * @return {Element} Element to render.
  */
-export default function Edit() {
+export default function Edit( { attributes, setAttributes } ) {
 	return (
-		<p { ...useBlockProps() }>
-			{ __(
-				'Awanui Collection Center – hello from the editor!',
-				'awanui-collection-center'
-			) }
-		</p>
+		<div { ...useBlockProps() }>
+			<SelectControl
+				label={ __( 'Collection Centre', 'awanui-collection-center' ) }
+				value={ attributes.collectionCenter }
+				onChange={ ( val ) => setAttributes( { collectionCenter: val } ) }
+				options={ [
+					{ label: 'Select a Centre', value: '' },
+					{ label: 'Centre A', value: 'A' },
+					{ label: 'Centre B', value: 'B' },
+					{ label: 'Centre C', value: 'C' },
+				] }
+			/>
+		</div>
 	);
 }

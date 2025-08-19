@@ -16,6 +16,11 @@ return array(
 		'supports' => array(
 			'html' => false
 		),
+		'attributes' => array(
+			'collectionCenter' => array(
+				'type' => 'string'
+			)
+		),
 		'textdomain' => 'awanui-collection-center',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
