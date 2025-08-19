@@ -36,6 +36,23 @@
 				"type": "string"
 			},
 			"default": []
+		},
+		"paymentFacilities": {
+			"type": "string"
+		},
+		"testType": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
+		"accessibility": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
 		}
 	},
 	"textdomain": "awanui-collection-center",

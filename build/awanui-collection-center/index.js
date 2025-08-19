@@ -8,7 +8,7 @@
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"},"openingHours":{"type":"array","items":{"type":"string"},"default":[]}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"},"openingHours":{"type":"array","items":{"type":"string"},"default":[]},"paymentFacilities":{"type":"string"},"testType":{"type":"array","items":{"type":"string"},"default":[]},"accessibility":{"type":"array","items":{"type":"string"},"default":[]}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -89,7 +89,10 @@ function Edit({
           region: centre.region,
           city: centre.city,
           post_code: centre.post_code,
-          opening_hours: centre.opening_hours
+          opening_hours: centre.opening_hours,
+          payment_facilities: centre.payment_facilities,
+          test_type: centre.test_type,
+          accessibility: centre.accessibility
         }));
         setCollectionCentres([{
           label: 'Select a Centre',
@@ -125,7 +128,10 @@ function Edit({
           collectionCenterRegion: selectedCentre ? selectedCentre.region : '',
           collectionCenterCity: selectedCentre ? selectedCentre.city : '',
           collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : '',
-          openingHours: selectedCentre ? selectedCentre.opening_hours : []
+          openingHours: selectedCentre ? selectedCentre.opening_hours : [],
+          paymentFacilities: selectedCentre ? selectedCentre.payment_facilities : '',
+          testType: selectedCentre ? selectedCentre.test_type : [],
+          accessibility: selectedCentre ? selectedCentre.accessibility : []
         });
       },
       options: collectionCentres
@@ -139,6 +145,18 @@ function Edit({
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
         children: "Opening Hours"
       }), attributes.openingHours && attributes.openingHours.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+        children: line
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
+        children: "Payment Facilities"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+        children: attributes.paymentFacilities
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
+        children: "Test Types"
+      }), attributes.testType && attributes.testType.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+        children: line
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
+        children: "Accessibility"
+      }), attributes.accessibility && attributes.accessibility.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
         children: line
       }, index))]
     })]
@@ -262,6 +280,18 @@ function save({
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
         children: "Opening Hours"
       }), attributes.openingHours && attributes.openingHours.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+        children: line
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+        children: "Payment Facilities"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+        children: attributes.paymentFacilities
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+        children: "Test Types"
+      }), attributes.testType && attributes.testType.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+        children: line
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+        children: "Accessibility"
+      }), attributes.accessibility && attributes.accessibility.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
         children: line
       }, index))]
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {

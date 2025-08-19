@@ -29,6 +29,16 @@ export default function save( { attributes } ) {
 					{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
 						<p key={ index }>{ line }</p>
 					) ) }
+					<h2>Payment Facilities</h2>
+					<p>{ attributes.paymentFacilities }</p>
+					<h2>Test Types</h2>
+					{ attributes.testType && attributes.testType.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
+					<h2>Accessibility</h2>
+					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
 				</>
 			) : (
 				<p>No Centre Selected</p>

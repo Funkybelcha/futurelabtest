@@ -54,6 +54,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					city: centre.city,
 					post_code: centre.post_code,
 					opening_hours: centre.opening_hours,
+					payment_facilities: centre.payment_facilities,
+					test_type: centre.test_type,
+					accessibility: centre.accessibility,
 				} ) );
 				setCollectionCentres( [ { label: 'Select a Centre', value: '' }, ...options ] );
 			} catch ( e ) {
@@ -88,6 +91,9 @@ export default function Edit( { attributes, setAttributes } ) {
 						collectionCenterCity: selectedCentre ? selectedCentre.city : '',
 						collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : '',
 						openingHours: selectedCentre ? selectedCentre.opening_hours : [],
+						paymentFacilities: selectedCentre ? selectedCentre.payment_facilities : '',
+						testType: selectedCentre ? selectedCentre.test_type : [],
+						accessibility: selectedCentre ? selectedCentre.accessibility : [],
 					} );
 				} }
 				options={ collectionCentres }
@@ -101,6 +107,16 @@ export default function Edit( { attributes, setAttributes } ) {
 					</p>
 					<h2>Opening Hours</h2>
 					{ attributes.openingHours && attributes.openingHours.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
+					<h2>Payment Facilities</h2>
+					<p>{ attributes.paymentFacilities }</p>
+					<h2>Test Types</h2>
+					{ attributes.testType && attributes.testType.map( ( line, index ) => (
+						<p key={ index }>{ line }</p>
+					) ) }
+					<h2>Accessibility</h2>
+					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
 						<p key={ index }>{ line }</p>
 					) ) }
 				</div>

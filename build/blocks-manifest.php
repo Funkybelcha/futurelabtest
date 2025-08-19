@@ -43,6 +43,27 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'paymentFacilities' => array(
+				'type' => 'string'
+			),
+			'testType' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string'
+				),
+				'default' => array(
+					
+				)
+			),
+			'accessibility' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string'
+				),
+				'default' => array(
+					
+				)
 			)
 		),
 		'textdomain' => 'awanui-collection-center',
