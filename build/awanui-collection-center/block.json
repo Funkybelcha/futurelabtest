@@ -14,6 +14,9 @@
   "attributes": {
     "collectionCenter": {
       "type": "string"
+    },
+    "collectionCenterName": {
+      "type": "string"
     }
   },
   "textdomain": "awanui-collection-center",

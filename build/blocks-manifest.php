@@ -19,6 +19,9 @@ return array(
 		'attributes' => array(
 			'collectionCenter' => array(
 				'type' => 'string'
+			),
+			'collectionCenterName' => array(
+				'type' => 'string'
 			)
 		),
 		'textdomain' => 'awanui-collection-center',

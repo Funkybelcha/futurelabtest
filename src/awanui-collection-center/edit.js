@@ -13,6 +13,7 @@ import { __ } from '@wordpress/i18n';
  */
 import { useBlockProps } from '@wordpress/block-editor';
 import { SelectControl } from '@wordpress/components';
+import { useState, useEffect } from '@wordpress/element';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -31,18 +32,55 @@ import './editor.scss';
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
+	const [ collectionCentres, setCollectionCentres ] = useState( [] );
+	const [ isLoading, setIsLoading ] = useState( true );
+
+	useEffect( () => {
+		async function fetchCollectionCentres() {
+			try {
+				const response = await fetch(
+					'https://loc.aphg.co.nz/wp-json/labtests/v1/collection-centres/?website=labtests'
+				);
+				if ( ! response.ok ) {
+					throw new Error( `HTTP error! status: ${ response.status }` );
+				}
+				const data = await response.json();
+				const availableCentres = data.map_data;
+				const options = availableCentres.map( ( centre ) => ( {
+					label: centre.name, // Use 'name' instead of 'title'
+					value: centre.id.toString(),
+				} ) );
+				setCollectionCentres( [ { label: 'Select a Centre', value: '' }, ...options ] );
+			} catch ( e ) {
+				// eslint-disable-next-line no-console
+				console.error( e );
+			} finally {
+				setIsLoading( false );
+			}
+		}
+
+		fetchCollectionCentres();
+	}, [] );
+
+	const blockProps = useBlockProps();
+
+	if ( isLoading ) {
+		return <p { ...blockProps }>Loading collection centres...</p>;
+	}
+
 	return (
-		<div { ...useBlockProps() }>
+		<div { ...blockProps }>
 			<SelectControl
 				label={ __( 'Collection Centre', 'awanui-collection-center' ) }
 				value={ attributes.collectionCenter }
-				onChange={ ( val ) => setAttributes( { collectionCenter: val } ) }
-				options={ [
-					{ label: 'Select a Centre', value: '' },
-					{ label: 'Centre A', value: 'A' },
-					{ label: 'Centre B', value: 'B' },
-					{ label: 'Centre C', value: 'C' },
-				] }
+				onChange={ ( val ) => {
+					const selectedCentre = collectionCentres.find( ( centre ) => centre.value === val );
+					setAttributes( { 
+						collectionCenter: val, 
+						collectionCenterName: selectedCentre ? selectedCentre.label : '' 
+					} );
+				} }
+				options={ collectionCentres }
 			/>
 		</div>
 	);

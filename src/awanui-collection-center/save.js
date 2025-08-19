@@ -18,7 +18,7 @@ import { useBlockProps } from '@wordpress/block-editor';
 export default function save( { attributes } ) {
 	return (
 		<p { ...useBlockProps.save() }>
-			{ attributes.collectionCenter ? `Selected Centre: ${attributes.collectionCenter}` : 'No Centre Selected' }
+			{ attributes.collectionCenterName || 'No Centre Selected' }
 		</p>
 	);
 }
