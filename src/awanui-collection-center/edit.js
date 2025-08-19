@@ -124,8 +124,8 @@ export default function Edit( { attributes, setAttributes } ) {
 						<p key={ index }>{ line }</p>
 					) ) }
 					<div className="map-link">
-						<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
-						</a>
+							<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
+							</a>
 					</div>
 				</div>
 			) }

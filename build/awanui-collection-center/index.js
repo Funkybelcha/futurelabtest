@@ -305,14 +305,26 @@ function save({
         children: "Accessibility"
       }), attributes.accessibility && attributes.accessibility.map((line, index) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
         children: line
-      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-        className: "map-link",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("a", {
-          href: `http://maps.google.com/maps?q=${attributes.latitude},${attributes.longitude}`,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          children: " View on Google Maps"
-        })
+      }, index)), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "map-container",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("iframe", {
+          src: `https://maps.google.com/maps?q=${attributes.latitude},${attributes.longitude}&hl=es;z=14&amp;output=embed`,
+          width: "600",
+          height: "450",
+          style: {
+            border: 0
+          },
+          allowFullScreen: "",
+          loading: "lazy"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "map-link",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("a", {
+            href: `http://maps.google.com/maps?q=${attributes.latitude},${attributes.longitude}`,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            children: " View on Google Maps"
+          })
+        })]
       })]
     }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
       children: "No Centre Selected"

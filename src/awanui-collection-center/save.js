@@ -39,9 +39,19 @@ export default function save( { attributes } ) {
 					{ attributes.accessibility && attributes.accessibility.map( ( line, index ) => (
 						<p key={ index }>{ line }</p>
 					) ) }
-					<div className="map-link">
-						<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
-						</a>
+					<div className="map-container">
+						<iframe
+							src={ `https://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }&hl=es;z=14&amp;output=embed` }
+							width="600"
+							height="450"
+							style={ { border: 0 } }
+							allowFullScreen=""
+							loading="lazy"
+						></iframe>
+						<div className="map-link">
+							<a href={ `http://maps.google.com/maps?q=${ attributes.latitude },${ attributes.longitude }` } target="_blank" rel="noopener noreferrer"> View on Google Maps
+							</a>
+						</div>
 					</div>
 				</>
 			) : (
