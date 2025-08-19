@@ -22,6 +22,18 @@ return array(
 			),
 			'collectionCenterName' => array(
 				'type' => 'string'
+			),
+			'collectionCenterAddress' => array(
+				'type' => 'string'
+			),
+			'collectionCenterRegion' => array(
+				'type' => 'string'
+			),
+			'collectionCenterCity' => array(
+				'type' => 'string'
+			),
+			'collectionCenterPostCode' => array(
+				'type' => 'string'
 			)
 		),
 		'textdomain' => 'awanui-collection-center',

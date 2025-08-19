@@ -17,8 +17,18 @@ import { useBlockProps } from '@wordpress/block-editor';
  */
 export default function save( { attributes } ) {
 	return (
-		<p { ...useBlockProps.save() }>
-			{ attributes.collectionCenterName || 'No Centre Selected' }
-		</p>
+		<div { ...useBlockProps.save() }>
+			{ attributes.collectionCenterName ? (
+				<>
+					<h1><strong>{ attributes.collectionCenterName }</strong></h1>
+					<h2>Address</h2>
+					<p>
+						{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
+					</p>
+				</>
+			) : (
+				<p>No Centre Selected</p>
+			) }
+		</div>
 	);
 }

@@ -8,7 +8,7 @@
   \*************************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/awanui-collection-center","version":"0.1.0","title":"Awanui Collection Center","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"attributes":{"collectionCenter":{"type":"string"},"collectionCenterName":{"type":"string"},"collectionCenterAddress":{"type":"string"},"collectionCenterRegion":{"type":"string"},"collectionCenterCity":{"type":"string"},"collectionCenterPostCode":{"type":"string"}},"textdomain":"awanui-collection-center","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -84,8 +84,11 @@ function Edit({
         const availableCentres = data.map_data;
         const options = availableCentres.map(centre => ({
           label: centre.name,
-          // Use 'name' instead of 'title'
-          value: centre.id.toString()
+          value: centre.id.toString(),
+          address: centre.address,
+          region: centre.region,
+          city: centre.city,
+          post_code: centre.post_code
         }));
         setCollectionCentres([{
           label: 'Select a Centre',
@@ -107,20 +110,32 @@ function Edit({
       children: "Loading collection centres..."
     });
   }
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
     ...blockProps,
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Collection Centre', 'awanui-collection-center'),
       value: attributes.collectionCenter,
       onChange: val => {
         const selectedCentre = collectionCentres.find(centre => centre.value === val);
         setAttributes({
           collectionCenter: val,
-          collectionCenterName: selectedCentre ? selectedCentre.label : ''
+          collectionCenterName: selectedCentre ? selectedCentre.label : '',
+          collectionCenterAddress: selectedCentre ? selectedCentre.address : '',
+          collectionCenterRegion: selectedCentre ? selectedCentre.region : '',
+          collectionCenterCity: selectedCentre ? selectedCentre.city : '',
+          collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : ''
         });
       },
       options: collectionCentres
-    })
+    }), attributes.collectionCenterName && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("strong", {
+        children: attributes.collectionCenterName
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h1", {
+        children: "Address"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("p", {
+        children: [attributes.collectionCenterAddress, ", ", attributes.collectionCenterCity, ", ", attributes.collectionCenterRegion, ", ", attributes.collectionCenterPostCode]
+      })]
+    })]
   });
 }
 
@@ -227,9 +242,21 @@ __webpack_require__.r(__webpack_exports__);
 function save({
   attributes
 }) {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
     ..._wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save(),
-    children: attributes.collectionCenterName || 'No Centre Selected'
+    children: attributes.collectionCenterName ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h1", {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("strong", {
+          children: attributes.collectionCenterName
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+        children: "Address"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("p", {
+        children: [attributes.collectionCenterAddress, ", ", attributes.collectionCenterCity, ", ", attributes.collectionCenterRegion, ", ", attributes.collectionCenterPostCode]
+      })]
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+      children: "No Centre Selected"
+    })
   });
 }
 

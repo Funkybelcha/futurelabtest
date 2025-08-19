@@ -47,8 +47,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				const data = await response.json();
 				const availableCentres = data.map_data;
 				const options = availableCentres.map( ( centre ) => ( {
-					label: centre.name, // Use 'name' instead of 'title'
+					label: centre.name,
 					value: centre.id.toString(),
+					address: centre.address,
+					region: centre.region,
+					city: centre.city,
+					post_code: centre.post_code,
 				} ) );
 				setCollectionCentres( [ { label: 'Select a Centre', value: '' }, ...options ] );
 			} catch ( e ) {
@@ -77,11 +81,24 @@ export default function Edit( { attributes, setAttributes } ) {
 					const selectedCentre = collectionCentres.find( ( centre ) => centre.value === val );
 					setAttributes( { 
 						collectionCenter: val, 
-						collectionCenterName: selectedCentre ? selectedCentre.label : '' 
+						collectionCenterName: selectedCentre ? selectedCentre.label : '',
+						collectionCenterAddress: selectedCentre ? selectedCentre.address : '',
+						collectionCenterRegion: selectedCentre ? selectedCentre.region : '',
+						collectionCenterCity: selectedCentre ? selectedCentre.city : '',
+						collectionCenterPostCode: selectedCentre ? selectedCentre.post_code : '',
 					} );
 				} }
 				options={ collectionCentres }
 			/>
+			{ attributes.collectionCenterName && (
+				<div>
+					<strong>{ attributes.collectionCenterName }</strong>
+					<h1>Address</h1>
+					<p>
+						{ attributes.collectionCenterAddress }, { attributes.collectionCenterCity }, { attributes.collectionCenterRegion }, { attributes.collectionCenterPostCode }
+					</p>
+				</div>
+			) }
 		</div>
 	);
 }

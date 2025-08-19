@@ -17,6 +17,18 @@
     },
     "collectionCenterName": {
       "type": "string"
+    },
+    "collectionCenterAddress": {
+      "type": "string"
+    },
+    "collectionCenterRegion": {
+      "type": "string"
+    },
+    "collectionCenterCity": {
+      "type": "string"
+    },
+    "collectionCenterPostCode": {
+      "type": "string"
     }
   },
   "textdomain": "awanui-collection-center",
